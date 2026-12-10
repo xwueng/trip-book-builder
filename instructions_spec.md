@@ -2,7 +2,7 @@ GUIDE BOOK RULES
 (instructions for Claude to build/maintain Instructor_Guide.html and
 Student_Handbook.html. Separate from trip_book_spec.md, which governs the
 student's own trip book.)
-Last updated: 2026-10-20 23:52 UTC
+Last updated: 2026-12-10 18:30 UTC
 
 ## Purpose
 Keep both docs structurally identical (sidebar, ids, spacing, type scale) but
@@ -260,6 +260,7 @@ Two `<table class="feature-table">` instances exist:
 1. **Editing-action table** (Step 2) — 2 cols, "What you want to do" / "What
 to type/say", 5 fixed rows (reorder, remove, add fact, confirm inferred location,
 fix wording), phrased as example quotes. Above it, in order (both docs): the
+"look through your book" list (see Getting around the book), the
 batching line (plain `<p>`), the thumbs-up/down + skip-"please" line (plain
 `<p>`), the usage-limit `.tip`, then a one-line intro. Unboxed
 "one message, three edits" sample directly below as a plain `<p>` with bold
@@ -295,13 +296,29 @@ skip (Claude infers dates from photos). Claude gives choices as numbered lists
 facilitators students can reply with just the number. Don't reintroduce a pre-filled
 "Start my book" paste-line requiring title/dates up front.
 
+## Getting around the book (Step 2, both docs)
+First thing in Step 2's body, before the batching line. Mirrors
+trip_book_spec.md G1–G7 (tiles page, swipes, pinch-zoom). One intro line —
+Student Handbook "To look through your book:", Instructor Guide "Show students
+how to look through their book:" — then a plain unboxed `<ul>` (no
+`.tip`/`.example`) of exactly four bold-labelled items, word-for-word identical
+in both docs, in this order:
+- **Turn pages** — swipe left or right, or tap Next and Prev.
+- **See all your photos** — page 2 shows every photo as a small picture. Tap
+one to open its page.
+- **Go back to all photos** — swipe down on any page.
+- **Zoom in or out** — spread two fingers apart to zoom in, pinch them together
+to zoom out.
+Plain words only: "small picture"/"page 2", never "tiles", "icons mode" or
+"artifact". Don't add buttons to the list — the book has none beyond Prev/Next.
+
 ## Sharing the finished book (Step 3 — "Share your book")
 Mirrors the share menu Claude shows (trip_book_spec.md N7/S-series). One intro
 line ("When your book looks right, Claude asks how you want to share it. Type the
 number of your choice:") then a plain `<ul>` of exactly three bold-labelled
 choices, in this order:
-- **Get a PDF** — any account, including free. Pages don't turn, everything else
-looks the same. Carries the standing warning: always get the PDF from Claude;
+- **Get a PDF** — any account, including free. Pages don't turn and there's no
+page of small photos (trip_book_spec.md G9); everything else looks the same. Carries the standing warning: always get the PDF from Claude;
 browser print-to-PDF doesn't work.
 - **Share a public link** — paid accounts only. Opens in any browser on any
 device with pages turning. Only send it to people you'd share the photos with.
@@ -350,6 +367,8 @@ share menu, not by clicking Publish.
 - The Instructor Guide's old catch-all `.note` class.
 - `<hr>` section dividers.
 - Boxing the device-setup list in `.tip`/`.example`.
+- Boxing the "look through your book" list, or naming any Photos/Back button in
+it.
 
 ## Verification checklist (run before delivering any edit)
 1. Every h2/h3 id ↔ exactly one sidebar `data-target`, no orphans.
@@ -385,6 +404,10 @@ matches screen, no half-blank pages from stranded headings. No Instructor Guide 
 17. Questions & feedback section present in both docs, correctly placed (Student
 Handbook: before Extra; Instructor Guide: §8, last), one plain `<p>`, link to the
 live feedback page; Instructor Guide prep list carries the link bullet.
+
+18. Step 2 opens with the "look through your book" list in both docs: one
+intro line, exactly four items in order, identical wording, unboxed, before the
+batching line. Step 3's PDF item says there's no page of small photos.
 
 Edits are given in plain language — apply to both docs unless a Known Open Gap
 says otherwise, regenerate, then re-run this checklist before delivering.

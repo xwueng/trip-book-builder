@@ -2,9 +2,9 @@ TRIP BOOK RULES
 (trip_book_spec.md — student trip book + PDF export. Separate from
 instructions_spec.md, which covers Instructor Guide / Student Handbook. Never
 cross-edit.)
-Rule IDs (F/D/C/T/L/M/N/E/S/P) are stable references — cite by ID.
+Rule IDs (F/D/C/T/L/G/M/N/E/S/P) are stable references — cite by ID.
 File must carry a last-updated stamp.
-Last updated: 2026-10-17 19:34 UTC
+Last updated: 2026-12-10 18:30 UTC
 
 ## Format
 
@@ -14,6 +14,10 @@ F1. Every build generates the self-contained HTML book (phone-friendly, real
  PDF (including picking "Get a PDF" at N7/S2) — do not generate it
  automatically as part of a normal build.
 F2. No music unless asked.
+F3. Show the book in chat as a private Claude artifact (published to the
+ student's own artifacts, not shared). A raw HTML file can show as code
+ in the phone app. Private is not shared: only S1–S7 make a link others
+ can open. Later rebuilds republish to the same artifact (S5).
 
 ## Visual Design
 
@@ -45,6 +49,7 @@ D4. Closing: same frame; "The End"; map (M5–M9) above route line of places
 D5. Fact callout: bg = amber at 14% opacity (`rgba(198,138,61,.14)`), left
  amber border, sentence only, no label.
 D6. Nav buttons: fixed-size, teal, 3D-press style; counter centered between.
+ Nav bar holds only Prev, counter, Next — no extra buttons (G6).
 D7. Photos never cropped. Frame = photo's real `aspect-ratio:w/h`, capped
  `max-height:50%` of page. `object-fit:contain` fallback; letterbox bg =
  rule color `#C9BFA8`, never black/transparent.
@@ -54,7 +59,8 @@ D8. Photo is dominant element, sized by its own ratio up to 50% page height.
 
 ## Book Structure
 
-C1. Order: cover → one page per photo (send order) → closing.
+C1. Order: cover → tiles page (G1) → one page per photo (send order) →
+ closing. The page counter counts every page, the tiles page included.
 C2. Closing includes map only if M5–M9 met.
 C3. Each photo page: photo, place, date, note, fact.
 C4. No "Stop 1/2/3" labels on pages (M8's numbered map markers are separate).
@@ -73,6 +79,56 @@ T5. Actively-turning leaf: `z-index:9999` during transition; settle to T4
 T6. Verify flip at midpoint and near end, not just first pages.
 T7. Only current front leaf + (mid-transition) its neighbor are
  `visibility:visible`; all other leaves `visibility:hidden`.
+
+## Tiles Page & Gestures
+
+G1. Tiles page is page 2, right after the cover. It turns like any other
+ page (T-series). Same card and frame size as other pages. Heading
+ "All Pages" (serif, teal), then one line: "Tap a picture to open its
+ page." and "Swipe down on a page to come back here." (sans, ink .72).
+G2. Tiles: one per photo page in C1 order, plus one for the closing map
+ if the map exists (M5). No tile for the cover or the tiles page. A tile
+ shows only the original photo (or the map) — no text, badge or number.
+ Never cropped (D7): grid of 2 columns, gap 12px,
+ `grid-auto-rows:max-content`, image `width:100%; height:auto`; a
+ shorter tile in a row letterboxes in rule color `#C9BFA8`. The grid
+ scrolls up and down when tiles don't fit. Tile `aria-label` = place
+ name, "Map" for the map, alt text otherwise.
+G3. Tiles reuse the photos already in the book: copy each page's image
+ `src` into its tile at load time with script. Never embed a second
+ copy (keeps S2 size the same). The map tile clones the closing map SVG.
+G4. Tap a tile → that page grows out of the tile into the full page
+ (~0.34s), with all its information (C3). Jump there directly — no
+ flipping through the pages in between — then set every leaf's turned
+ state, z-index (T4) and visibility (T7) as if turned page by page, so
+ Prev/Next and the counter are right.
+G5. Gestures, one finger, at normal zoom:
+ - Swipe left → next page; swipe right → previous page (40 book px or a
+   quick flick). Works on every page, the tiles page included.
+ - Swipe down on any page except the tiles page → the page follows the
+   finger and shrinks while the tiles page fades in behind it. Release
+   past 18% of the drag range (or a quick flick) → the page flies into
+   its tile and the book lands on the tiles page. Otherwise it springs
+   back. Pages with no tile (cover) shrink to the center and fade.
+ - A long note that is scrolled down keeps its own scrolling; the tiles
+   grid keeps its own up/down scrolling.
+ - A swipe never also counts as a tap on a tile.
+G6. No Photos/Back buttons. Getting to the tiles page is by swipe down,
+ or Prev/Next/swipes like any page. Keyboard arrows still turn pages.
+G7. Pinch-zoom must keep working. Never set `touch-action:none` on the
+ book: use `touch-action:manipulation` on the book, the tiles grid and
+ any scrolling note. Handle one-finger swipes with touch events (`touchmove`
+ `passive:false`, `preventDefault` only once the swipe is claimed). Two
+ fingers → cancel the swipe (a page mid-drag springs back) and leave
+ zoom to the browser. When zoomed in (`visualViewport.scale > 1.05`),
+ don't claim swipes at all, so one finger pans. Mouse uses pointer
+ events (left button only).
+G8. Verify on a phone-sized screen with real touch events (e.g. CDP
+ `Input.dispatchTouchEvent`): swipe left/right, swipe down to tiles, tap
+ a tile, a short swipe springs back, a two-finger pinch zooms and turns
+ no page, no console errors. Check that tiles are never squeezed or
+ clipped.
+G9. HTML only. The PDF has no tiles page (P1).
 
 ## Layout & Rendering
 
@@ -326,7 +382,9 @@ token-cheaper build output; produce the PDF export below only when the
 student/user asks for one, then follow P1–P4.)*
 
 P1. Static export: one flat page per book page, same order/content/design,
- no animation. D7 applies (photos never cropped).
+ no animation. D7 applies (photos never cropped). Leave out the tiles
+ page (G9) and the cover's "Tap Next to begin" hint; no nav bar, no page
+ curl.
 P2. Page size: 127×190.5mm.
 P3. Render each page as a fixed-pixel image (e.g. 480×720px = 127×190.5mm
  @96dpi) via screenshot, assemble into PDF with each image full-bleed at
