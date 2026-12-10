@@ -123,6 +123,33 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
 .nav-btn:disabled{ opacity:.4; cursor:default; }
 .nav-btn:disabled:active{ transform:none; box-shadow: 0 4px 0 #1f4d49, 0 5px 8px rgba(0,0,0,.25); }
 .nav-counter{ color:var(--ink); opacity:.72; font-size:13px; font-family:-apple-system, sans-serif; }
+
+/* ---- Tiles page + gestures (prototype) ---- */
+.navbar{ position:relative; z-index:1; }
+.book{ z-index:2; touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.book img{ -webkit-user-drag:none; }
+.note.scrolls{ touch-action:manipulation; }
+.leaf.no-anim{ transition:none !important; }
+.leaf.fly{ transition: transform .34s cubic-bezier(.2,.8,.2,1), opacity .34s ease !important; }
+.leaf .leaf-face, .leaf .frame, .leaf .place, .leaf .date, .leaf .note, .leaf .fact, .leaf .postmark,
+.leaf .the-end, .leaf .wavy-divider, .leaf .closing-note, .leaf .cover-block{ transition: opacity .25s ease, background-color .25s ease, box-shadow .25s ease; }
+.leaf.bare .leaf-face{ background-color:transparent; box-shadow:none; }
+.leaf.bare .frame, .leaf.bare .place, .leaf.bare .date, .leaf.bare .note, .leaf.bare .fact,
+.leaf.bare .postmark, .leaf.bare .the-end, .leaf.bare .wavy-divider, .leaf.bare .closing-note{ opacity:0; }
+.tiles-inner{ position:absolute; inset:22px 20px 20px; display:flex; flex-direction:column; }
+.icons-title{ font-family:Georgia,'Book Antiqua','Palatino Linotype',serif; color:var(--teal);
+  font-size:22px; text-align:center; margin:0 0 4px; font-weight:normal; }
+.icons-hint{ color:var(--ink); opacity:.72; font-size:12px; text-align:center; margin-bottom:12px;
+  font-family:-apple-system,sans-serif; line-height:1.4; }
+.icons-grid{ flex:1 1 auto; min-height:0; overflow-y:auto; touch-action:manipulation;
+  display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:max-content; gap:12px; align-content:start; }
+.tile{ display:block; width:100%; padding:0; border:none; background:var(--rule);
+  border-radius:4px; overflow:hidden; cursor:pointer;
+  box-shadow:0 2px 0 rgba(58,47,40,.25), 0 3px 6px rgba(58,47,40,.18);
+  transition:transform .08s ease, box-shadow .08s ease, opacity .15s ease; }
+.tile:active{ transform:translateY(2px); box-shadow:0 0 0 rgba(58,47,40,.25), 0 1px 3px rgba(58,47,40,.18); }
+.tile.hole{ opacity:0; }
+.tile img, .tile svg{ display:block; width:100%; height:auto; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -156,7 +183,16 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   </div>
   <div class="curl"></div>
 </div></div>
-<div class="leaf" style="z-index:999;" data-index="1">
+<div class="leaf tiles-leaf" style="z-index:999;" data-index="1">
+<div class="leaf-face">
+  <div class="tiles-inner">
+    <div class="icons-title">All Pages</div>
+    <div class="icons-hint">Tap a picture to open its page.<br>Swipe down on a page to come back here.</div>
+    <div class="icons-grid" id="iconsGrid"></div>
+  </div>
+  <div class="curl"></div>
+</div></div>
+<div class="leaf" style="z-index:998;" data-index="2">
 <div class="leaf-face">
   <div class="page-inner photo-page">
     <div class="photo-frame" style="aspect-ratio:1.2496;">
@@ -168,7 +204,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   </div>
   <div class="curl"></div>
 </div></div>
-<div class="leaf" style="z-index:998;" data-index="2">
+<div class="leaf" style="z-index:997;" data-index="3">
 <div class="leaf-face">
   <div class="page-inner photo-page">
     <div class="photo-frame" style="aspect-ratio:1.2496;">
@@ -180,7 +216,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   </div>
   <div class="curl"></div>
 </div></div>
-<div class="leaf" style="z-index:997;" data-index="3">
+<div class="leaf" style="z-index:996;" data-index="4">
 <div class="leaf-face">
   <div class="page-inner photo-page">
     <div class="photo-frame" style="aspect-ratio:1.5000;">
@@ -192,7 +228,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   </div>
   <div class="curl"></div>
 </div></div>
-<div class="leaf" style="z-index:996;" data-index="4">
+<div class="leaf" style="z-index:995;" data-index="5">
 <div class="leaf-face">
   <div class="page-inner photo-page">
     <div class="photo-frame" style="aspect-ratio:1.5000;">
@@ -204,7 +240,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   </div>
   <div class="curl"></div>
 </div></div>
-<div class="leaf" style="z-index:995;" data-index="5">
+<div class="leaf" style="z-index:994;" data-index="6">
 <div class="leaf-face">
   <div class="page-inner photo-page">
     <div class="photo-frame" style="aspect-ratio:1.5000;">
@@ -216,7 +252,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   </div>
   <div class="curl"></div>
 </div></div>
-<div class="leaf" style="z-index:994;" data-index="6">
+<div class="leaf" style="z-index:993;" data-index="7">
 <div class="leaf-face">
   <div class="page-inner photo-page">
     <div class="photo-frame" style="aspect-ratio:1.5000;">
@@ -228,7 +264,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   </div>
   <div class="curl"></div>
 </div></div>
-<div class="leaf" style="z-index:993;" data-index="7">
+<div class="leaf" style="z-index:992;" data-index="8">
 <div class="leaf-face">
   <div class="frame"></div>
   <div class="page-inner">
@@ -282,7 +318,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
       </div>
       <div class="navbar">
         <button class="nav-btn" id="prevBtn">Prev</button>
-        <div class="nav-counter" id="counter">1 / 8</div>
+        <div class="nav-counter" id="counter">1 / 9</div>
         <button class="nav-btn" id="nextBtn">Next</button>
       </div>
     </div>
@@ -311,6 +347,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   }
 
   function next(){
+    if (busy) return;
     if (animating || current >= total - 1) return;
     animating = true;
     var leaf = leaves[current];
@@ -335,6 +372,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   }
 
   function prev(){
+    if (busy) return;
     if (animating || current <= 0) return;
     animating = true;
     var leaf = leaves[current-1];
@@ -364,9 +402,231 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   document.getElementById('nextBtn').addEventListener('click', next);
   document.getElementById('prevBtn').addEventListener('click', prev);
   document.addEventListener('keydown', function(e){
+    if (busy) return;
     if (e.key === 'ArrowRight') next();
     if (e.key === 'ArrowLeft') prev();
   });
+
+
+  // ================= Tiles page + gestures (prototype) =================
+  var book = document.querySelector('.book');
+  var TILES = 1;                             // tiles page is leaf 1, right after the cover
+  var tilesLeaf = leaves[TILES];
+  var iconsGrid = document.getElementById('iconsGrid');
+  var busy = false;
+  var tileFor = {};
+  var W = 440, H = 600;
+  function hero(leaf){ return leaf.querySelector('.photo-frame') || leaf.querySelector('.map-wrap'); }
+
+  leaves.forEach(function(leaf, i){
+    if (i <= TILES) return;                  // no tile for cover or the tiles page itself
+    var h = hero(leaf); if (!h) return;
+    var tile = document.createElement('button');
+    tile.className = 'tile';
+    var img = h.querySelector('img'), svg = h.querySelector('svg');
+    if (img){
+      var t = document.createElement('img'); t.src = img.src; t.alt = img.alt;   // reuse embedded photo
+      tile.appendChild(t);
+      tile.setAttribute('aria-label', img.alt);
+    } else if (svg){
+      tile.appendChild(svg.cloneNode(true));
+      tile.setAttribute('aria-label', 'Map');
+    }
+    tile.addEventListener('click', function(e){
+      if (suppressClick){ suppressClick = false; return; }
+      if (!busy && !animating && current === TILES) zoomIn(i);
+    });
+    iconsGrid.appendChild(tile);
+    tileFor[i] = tile;
+  });
+  leaves.forEach(function(leaf){
+    var n = leaf.querySelector('.note');
+    if (n && n.scrollHeight > n.clientHeight + 1) n.classList.add('scrolls');
+  });
+
+  function bookScale(){ return book.getBoundingClientRect().width / W; }
+  function heroBox(leaf){
+    var h = hero(leaf); if (!h) return null;
+    var x = 0, y = 0, el = h;
+    while (el && el !== leaf){ x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+    return { x:x, y:y, w:h.offsetWidth, h:h.offsetHeight };
+  }
+  function tileBox(i){
+    var tile = tileFor[i]; if (!tile) return null;
+    var g = iconsGrid;
+    var top = tile.offsetTop - g.offsetTop, bot = top + tile.offsetHeight;
+    if (top < g.scrollTop) g.scrollTop = top;
+    else if (bot > g.scrollTop + g.clientHeight) g.scrollTop = bot - g.clientHeight;
+    var k = bookScale(), b = book.getBoundingClientRect(), r = tile.getBoundingClientRect();
+    return { x:(r.left-b.left)/k, y:(r.top-b.top)/k, w:r.width/k, h:r.height/k };
+  }
+  function mapTo(leaf, box){
+    var fb = heroBox(leaf);
+    if (!fb || !box) return 'translate(' + (W*0.35) + 'px,' + (H*0.35) + 'px) scale(.3)';
+    var sc = box.w / fb.w;
+    return 'translate(' + (box.x - fb.x*sc) + 'px,' + (box.y - fb.y*sc) + 'px) scale(' + sc + ')';
+  }
+  function lift(leaf){
+    leaf.classList.add('no-anim');
+    leaf.style.transformOrigin = '0 0';
+    leaf.style.zIndex = 10001;
+    leaf.style.visibility = 'visible';
+  }
+  function showTilesUnder(opacity){
+    tilesLeaf.classList.add('no-anim');
+    tilesLeaf.style.transform = 'rotateY(0deg)';
+    tilesLeaf.style.zIndex = 10000;
+    tilesLeaf.style.visibility = 'visible';
+    tilesLeaf.style.opacity = opacity;
+  }
+  function fadeTiles(to){
+    tilesLeaf.style.transition = 'opacity .34s ease';
+    tilesLeaf.classList.remove('no-anim');
+    void tilesLeaf.offsetWidth;
+    tilesLeaf.style.opacity = to;
+  }
+  function finish(newCurrent){
+    leaves.forEach(function(l){
+      l.classList.add('no-anim'); l.classList.remove('fly','bare');
+      l.style.transformOrigin = ''; l.style.opacity = ''; l.style.transition = '';
+    });
+    Object.keys(tileFor).forEach(function(k){ tileFor[k].classList.remove('hole'); });
+    current = newCurrent; render();
+    void book.offsetWidth;
+    leaves.forEach(function(l){ l.classList.remove('no-anim'); });
+    busy = false;
+  }
+  function afterFly(leaf, fn){
+    var done = false;
+    function end(e){ if (e && (e.target !== leaf || e.propertyName !== 'transform')) return;
+      if (done) return; done = true; leaf.removeEventListener('transitionend', end); fn(); }
+    leaf.addEventListener('transitionend', end);
+    setTimeout(end, 450);
+  }
+
+  // Open page -> tiles page
+  function zoomOut(fromTf, fromOpacity){
+    busy = true;
+    var leaf = leaves[current];
+    lift(leaf);
+    leaf.style.transform = fromTf || 'none';
+    showTilesUnder(fromOpacity || 0);
+    var target = tileBox(current);
+    if (tileFor[current]) tileFor[current].classList.add('hole');
+    void leaf.offsetWidth;
+    leaf.classList.remove('no-anim');
+    leaf.classList.add('fly','bare');
+    leaf.style.transform = mapTo(leaf, target);
+    if (!target) leaf.style.opacity = 0;
+    fadeTiles(1);
+    afterFly(leaf, function(){ finish(TILES); });
+  }
+  // Tile -> its page
+  function zoomIn(i){
+    busy = true;
+    var target = tileBox(i);
+    showTilesUnder(1);
+    var leaf = leaves[i];
+    lift(leaf);
+    leaf.style.transform = mapTo(leaf, target);
+    leaf.classList.add('bare');
+    if (tileFor[i]) tileFor[i].classList.add('hole');
+    void leaf.offsetWidth;
+    leaf.classList.remove('no-anim');
+    leaf.classList.add('fly');
+    leaf.classList.remove('bare');
+    leaf.style.transform = 'none';
+    fadeTiles(0);
+    afterFly(leaf, function(){ finish(i); });
+  }
+
+  // ---- Gestures: one finger swipes left/right to turn pages, down to go to the tiles page.
+  // Two fingers are left to the browser for pinch-zoom; when zoomed in, one finger pans.
+  var g = null, suppressClick = false;
+  function zoomedIn(){ return !!(window.visualViewport && window.visualViewport.scale > 1.05); }
+  function gStart(x, y, target){
+    if (busy || animating) return;
+    var note = target.closest && target.closest('.note');
+    suppressClick = false;
+    g = { x0:x, y0:y, mode:null, note:note, noteTop: note ? note.scrollTop : 0,
+          lastX:x, lastY:y, lastT:Date.now(), vx:0, vy:0, dx:0 };
+  }
+  function gMove(x, y){                    // returns true when the swipe is ours
+    if (!g) return false;
+    var k = bookScale();
+    var dx = (x - g.x0)/k, dy = (y - g.y0)/k;
+    if (!g.mode){
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return false;
+      if (Math.abs(dx) > Math.abs(dy)){
+        g.mode = 'h';
+      } else if (dy > 0 && current !== TILES && !(g.note && g.noteTop > 0)){
+        g.mode = 'drag';
+        lift(leaves[current]);
+        showTilesUnder(0);
+        if (tileFor[current]){ tileBox(current); tileFor[current].classList.add('hole'); }
+      } else { g = null; return false; }   // let the tiles grid / long note scroll
+      suppressClick = true;
+    }
+    var now = Date.now(), dt = Math.max(1, now - g.lastT);
+    g.vy = (y - g.lastY)/dt; g.vx = (x - g.lastX)/dt;
+    g.lastY = y; g.lastX = x; g.lastT = now; g.dx = dx;
+    if (g.mode === 'drag'){
+      var p = Math.max(0, Math.min(1, dy / 350));
+      var sc = 1 - 0.45*p;
+      g.tf = 'translate(' + (dx*0.8 + (1-sc)*W/2) + 'px,' + (Math.max(0,dy) + (1-sc)*H/2) + 'px) scale(' + sc + ')';
+      g.p = p;
+      leaves[current].style.transform = g.tf;
+      tilesLeaf.style.opacity = p;
+    }
+    return true;
+  }
+  function springBack(){
+    busy = true;
+    var leaf = leaves[current];
+    leaf.classList.remove('no-anim'); leaf.classList.add('fly');
+    leaf.style.transform = 'none';
+    fadeTiles(0);
+    afterFly(leaf, function(){ finish(current); });
+  }
+  function gEnd(){
+    if (!g) return;
+    var st = g; g = null;
+    if (st.mode === 'h'){
+      if (st.dx < -40 || st.vx < -0.5) next();
+      else if (st.dx > 40 || st.vx > 0.5) prev();
+      return;
+    }
+    if (st.mode !== 'drag') return;
+    if (st.p > 0.18 || st.vy > 0.6){ zoomOut(st.tf, st.p); return; }
+    springBack();
+  }
+  function gCancel(){                       // second finger arrived: hand over to pinch-zoom
+    if (!g) return;
+    var st = g; g = null;
+    if (st.mode === 'drag') springBack();
+  }
+  // Touch (phones, tablets)
+  book.addEventListener('touchstart', function(e){
+    if (e.touches.length > 1 || zoomedIn()){ gCancel(); return; }
+    var t = e.touches[0]; gStart(t.clientX, t.clientY, e.target);
+  }, {passive:true});
+  book.addEventListener('touchmove', function(e){
+    if (e.touches.length > 1 || zoomedIn()){ gCancel(); return; }
+    var t = e.touches[0];
+    if (gMove(t.clientX, t.clientY) && e.cancelable) e.preventDefault();
+  }, {passive:false});
+  book.addEventListener('touchend', function(e){ if (e.touches.length === 0) gEnd(); });
+  book.addEventListener('touchcancel', gCancel);
+  // Mouse (computers)
+  book.addEventListener('pointerdown', function(e){
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    e.preventDefault();
+    gStart(e.clientX, e.clientY, e.target);
+    if (g) try{ book.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  book.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse') gMove(e.clientX, e.clientY); });
+  book.addEventListener('pointerup', function(e){ if (e.pointerType === 'mouse') gEnd(); });
+  book.addEventListener('pointercancel', function(e){ if (e.pointerType === 'mouse') gCancel(); });
 
   render();
 
