@@ -141,15 +141,39 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   font-size:22px; text-align:center; margin:0 0 4px; font-weight:normal; }
 .icons-hint{ color:var(--ink); opacity:.72; font-size:12px; text-align:center; margin-bottom:12px;
   font-family:-apple-system,sans-serif; line-height:1.4; }
-.icons-grid{ flex:1 1 auto; min-height:0; overflow-y:auto; touch-action:manipulation;
-  display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:max-content; gap:12px; align-content:start; }
-.tile{ display:block; width:100%; padding:0; border:none; background:var(--rule);
+.icons-grid{ flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; touch-action:manipulation; position:relative; }
+.icons-rows{ position:relative; }
+.tile{ position:absolute; display:block; padding:0; border:none; background:var(--rule);
   border-radius:4px; overflow:hidden; cursor:pointer;
   box-shadow:0 2px 0 rgba(58,47,40,.25), 0 3px 6px rgba(58,47,40,.18);
   transition:transform .08s ease, box-shadow .08s ease, opacity .15s ease; }
 .tile:active{ transform:translateY(2px); box-shadow:0 0 0 rgba(58,47,40,.25), 0 1px 3px rgba(58,47,40,.18); }
 .tile.hole{ opacity:0; }
-.tile img, .tile svg{ display:block; width:100%; height:auto; pointer-events:none; }
+.tile img, .tile svg{ display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+/* ---- Extra fun facts fill the page ---- */
+.page-inner.photo-page{ height:auto; }
+.photo-page .place{ font-size:16px; }   /* page title: two sizes above the 14px description */   /* fill the inset area only, not past the card */
+/* all of a page's facts share one callout box, one dotted line each */
+.photo-page .facts{ flex:0 0 auto; margin-top:12px; padding:9px 12px 9px 11px;
+  background:rgba(198,138,61,.14); border-left:3px solid var(--amber); border-radius:0 3px 3px 0; }
+.photo-page .facts .fact{ background:none; border:0; padding:0 0 0 13px; margin:0; position:relative; border-radius:0; }
+.photo-page .facts .fact::before{ content:''; position:absolute; left:0; top:.55em; width:5px; height:5px;
+  border-radius:50%; background:var(--amber); }
+.photo-page .facts .fact + .fact{ margin-top:6px; }
+.photo-page .fact.off{ display:none; }
+/* ---- Cover collage ---- */
+.cover-block.has-collage{ justify-content:flex-start; gap:8px; padding-top:58px; }
+.cover-collage{ position:relative; width:100%; flex:1 1 auto; min-height:200px; margin:6px 0 2px; }
+.leaf{ cursor:pointer; }
+.tiles-leaf{ cursor:default; }
+.cover-collage .print{ position:absolute; background:#fff; padding:var(--mat,3px);
+  box-shadow:0 1px 2px rgba(58,47,40,.25), 0 3px 8px rgba(58,47,40,.18); transform-origin:50% 50%; }
+.cover-collage .print img{ display:block; width:100%; height:100%; object-fit:contain; }
+.cover-collage .tape{ position:absolute; left:50%; top:-6px; width:34px; height:11px; margin-left:-17px;
+  opacity:.8; box-shadow:0 1px 1px rgba(58,47,40,.12); }
+.leaf .cover-collage{ transition:opacity .25s ease; }
+.leaf.bare .cover-collage{ opacity:0; }
+.postmark.low{ top:auto; bottom:20px; }
 </style>
 </head>
 <body>
@@ -187,8 +211,8 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
 <div class="leaf-face">
   <div class="tiles-inner">
     <div class="icons-title">All Pages</div>
-    <div class="icons-hint">Tap a picture to open its page.<br>Swipe down on a page to come back here.</div>
-    <div class="icons-grid" id="iconsGrid"></div>
+    <div class="icons-hint">Tap a picture to open its page.<br>Swipe up or down on a page to come back here.</div>
+    <div class="icons-grid" id="iconsGrid"><div class="icons-rows" id="iconsRows"></div></div>
   </div>
   <div class="curl"></div>
 </div></div>
@@ -201,6 +225,10 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
     
     <div class="note" style="margin-top:14px;">A little enamel cable car keychain from a gift shop, painted red and gold with 'Powell & Hyde Sts.' on the roofline — a pocket-sized souvenir of the ride.</div>
     <div class="fact">San Francisco's cable cars, running since 1873, are the last manually operated cable car system in the world.</div>
+    <div class="fact extra">Cable cars have no engine. They grab a steel cable that runs under the street at a steady 9.5 miles per hour.</div>
+    <div class="fact extra">In 1964 the cable cars became the first moving National Historic Landmark in the United States.</div>
+    <div class="fact extra">At the end of the line, crews turn the cars around by hand on a wooden turntable.</div>
+    <div class="fact extra">Each car has a bell, and the city holds a yearly contest to see which gripman rings it best.</div>
   </div>
   <div class="curl"></div>
 </div></div>
@@ -213,6 +241,10 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
     <div class="place">Lombard Street</div>
     <div class="note" style="">The famous crooked block of Lombard Street switchbacked down Russian Hill in eight tight turns, hydrangeas spilling over the curves.</div>
     <div class="fact">Lombard's brick-paved switchbacks were built in 1922 to ease the hill's original 27% grade for cars.</div>
+    <div class="fact extra">Cars can only drive down this block of Lombard Street, at a crawl of about 5 miles per hour.</div>
+    <div class="fact extra">Each turn is lined with flower beds that neighbors and the city keep planted all year.</div>
+    <div class="fact extra">Despite its fame, Lombard isn't San Francisco's most crooked street — Vermont Street on Potrero Hill has tighter curves.</div>
+    <div class="fact extra">On busy summer days, thousands of cars an hour line up to drive the crooked block.</div>
   </div>
   <div class="curl"></div>
 </div></div>
@@ -225,6 +257,10 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
     <div class="place">Alcatraz Island</div>
     <div class="note" style="">From the boat, the old cellhouse and lighthouse sat right at the top of the rock, ringed by steep cliffs and gulls.</div>
     <div class="fact">The federal penitentiary on Alcatraz operated for just 29 years before closing in 1963.</div>
+    <div class="fact extra">'Alcatraz' comes from the Spanish name for the island, meaning pelican or other seabird.</div>
+    <div class="fact extra">The island's lighthouse, first lit in 1854, was the first one on the West Coast.</div>
+    <div class="fact extra">Of 36 men who tried to escape, none is known for sure to have made it — five were never found.</div>
+    <div class="fact extra">Alcatraz is now part of a national park, and more than a million people visit each year.</div>
   </div>
   <div class="curl"></div>
 </div></div>
@@ -237,6 +273,10 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
     <div class="place">Fisherman's Wharf</div>
     <div class="note" style="">The big ship's-wheel sign marking Fisherman's Wharf, crowds already spilling across Jefferson Street toward the crab stands.</div>
     <div class="fact">Fisherman's Wharf grew up around a real fishing fleet of Italian immigrants in the late 1800s.</div>
+    <div class="fact extra">Dungeness crab, sold steaming from sidewalk pots along the Wharf, is the city's favorite catch.</div>
+    <div class="fact extra">Sea lions moved onto nearby Pier 39's docks after the 1989 earthquake and have stayed ever since.</div>
+    <div class="fact extra">The sourdough bread sold here comes from a starter culture some bakeries have kept alive since the Gold Rush.</div>
+    <div class="fact extra">A few fishing boats still unload their catch at the Wharf early in the morning.</div>
   </div>
   <div class="curl"></div>
 </div></div>
@@ -249,6 +289,10 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
     <div class="place">Alamo Square</div>
     <div class="note" style="">The postcard row of Victorian 'Painted Ladies' lined up in front of the downtown skyline, exactly like every photo of this corner ever taken.</div>
     <div class="fact">These Alamo Square Victorians were built in the 1890s and are prized for surviving the 1906 earthquake and fire.</div>
+    <div class="fact extra">The row of houses on Steiner Street is nicknamed 'Postcard Row.'</div>
+    <div class="fact extra">The name 'Painted Ladies' comes from a 1978 book about San Francisco's brightly painted Victorians.</div>
+    <div class="fact extra">In the 1960s many Victorians were painted in bright colors again after decades of plain gray.</div>
+    <div class="fact extra">Alamo Square is a hilltop park, which is why the downtown skyline lines up so neatly behind the houses.</div>
   </div>
   <div class="curl"></div>
 </div></div>
@@ -261,6 +305,10 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
     <div class="place">Golden Gate Bridge</div>
     <div class="note" style="">The bridge's towers rose straight up out of the strait, that famous International Orange paint bright against the hills and blue water.</div>
     <div class="fact">Golden Gate Bridge opened in 1937 and was, for 27 years, the longest suspension bridge span in the world.</div>
+    <div class="fact extra">The bridge's 'International Orange' color was chosen to stand out in the fog and blend with the hills.</div>
+    <div class="fact extra">Each main cable holds 27,572 strands of wire, enough to circle the Earth more than three times.</div>
+    <div class="fact extra">The towers rise 746 feet above the water — taller than a 60-story building.</div>
+    <div class="fact extra">On foggy days, the bridge's foghorns sound across the bay to warn passing ships.</div>
   </div>
   <div class="curl"></div>
 </div></div>
@@ -436,9 +484,162 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
       if (suppressClick){ suppressClick = false; return; }
       if (!busy && !animating && current === TILES) zoomIn(i);
     });
-    iconsGrid.appendChild(tile);
+    tile.dataset.ar = img ? (img.naturalWidth && img.naturalHeight ? img.naturalWidth/img.naturalHeight : parseFloat(h.style.aspectRatio)||1.5)
+                          : (svg.viewBox.baseVal.width/svg.viewBox.baseVal.height);
+    document.getElementById('iconsRows').appendChild(tile);
     tileFor[i] = tile;
   });
+
+  // ---- Tiles: justified rows. Tiles are as big as possible while all of them still
+  // fit on the page; with many photos they shrink, but never below MIN_H tall.
+  var GAP = 8, MIN_H = 80, MAX_H = 200;
+  function rowsFor(ars, width, h){
+    var rows = [], cur = [], sum = 0;
+    ars.forEach(function(a, i){
+      cur.push(i); sum += a;
+      if (sum*h + GAP*(cur.length-1) >= width){ rows.push({items:cur, sum:sum, full:true}); cur = []; sum = 0; }
+    });
+    if (cur.length) rows.push({items:cur, sum:sum, full:false});
+    var y = 0, boxes = [];
+    rows.forEach(function(r){
+      var rh = r.full ? (width - GAP*(r.items.length-1)) / r.sum : h;
+      var x = 0;
+      r.items.forEach(function(i){ var w = ars[i]*rh; boxes[i] = {x:x, y:y, w:w, h:rh}; x += w + GAP; });
+      y += rh + GAP;
+    });
+    return {boxes:boxes, height: Math.max(0, y - GAP)};
+  }
+  function layoutTiles(){
+    var tiles = Object.keys(tileFor).map(function(k){ return tileFor[k]; });
+    var ars = tiles.map(function(t){ return parseFloat(t.dataset.ar) || 1.5; });
+    var width = iconsGrid.clientWidth, avail = iconsGrid.clientHeight;
+    if (!width) return;
+    var lo = MIN_H, hi = MAX_H;
+    for (var n = 0; n < 24; n++){              // largest row height that still fits
+      var mid = (lo + hi) / 2;
+      if (rowsFor(ars, width, mid).height <= avail) lo = mid; else hi = mid;
+    }
+    var L = rowsFor(ars, width, lo);
+    tiles.forEach(function(t, i){
+      var b = L.boxes[i];
+      t.style.left = b.x + 'px'; t.style.top = b.y + 'px';
+      t.style.width = b.w + 'px'; t.style.height = b.h + 'px';
+    });
+    document.getElementById('iconsRows').style.height = L.height + 'px';
+  }
+  // ---- Cover collage: up to 6 photos spread across the trip, in two justified rows.
+  // Reuses the embedded photos; nothing is cropped.
+  function buildCollage(){
+    var cover = leaves[0], block = cover.querySelector('.cover-block');
+    var imgs = [];
+    leaves.forEach(function(l, i){ if (i > TILES){ var im = l.querySelector('.photo-frame img'); if (im) imgs.push(im); } });
+    if (!imgs.length || !block) return;
+    var pick = imgs, N = pick.length;           // every photo, however small it gets
+    var box = document.createElement('div'); box.className = 'cover-collage';
+    var hint = cover.querySelector('.hint');
+    block.insertBefore(box, hint); block.classList.add('has-collage');
+    if (hint) hint.textContent = 'Tap to open the book';
+    // Scrapbook look: tilted prints with white borders and a few strips of tape.
+    // Laid out as justified rows inside an inset area, so every photo shows and none is cropped;
+    // tilts and nudges only let neighbours overlap a little at the corners.
+    var INSET = 10, BW = box.clientWidth - 2*INSET, BH = box.clientHeight - 2*INSET;
+    var G = N > 12 ? -3 : -6, VG = N > 12 ? 2 : 4, MAT = N > 12 ? 2 : 5;   // prints overlap a little
+    var ar = pick.map(function(im){ var f = im.closest('.photo-frame'); return im.naturalWidth ? im.naturalWidth/im.naturalHeight : (parseFloat(f.style.aspectRatio)||1.5); });
+    // Balanced rows: split the photos (in order) into R rows of similar width, justify each
+    // row, scale everything to fit the box, and keep the R that makes the photos biggest.
+    function split(R){
+      var total = ar.reduce(function(t, a){ return t + a; }, 0), rows = [], cur = [], sum = 0, done = 0;
+      ar.forEach(function(a, i){
+        var left = R - rows.length, target = (total - done) / left;
+        if (cur.length && rows.length < R-1 && Math.abs(sum + a - target) > Math.abs(sum - target)){ rows.push(cur); done += sum; cur = []; sum = 0; }
+        cur.push(i); sum += a;
+      });
+      rows.push(cur); return rows;
+    }
+    var best = null;
+    for (var R = 1; R <= Math.min(N, 8); R++){
+      var rows = split(R);
+      var hs = rows.map(function(r){ return (BW - G*(r.length-1)) / r.reduce(function(t, i){ return t + ar[i]; }, 0); });
+      var tot = hs.reduce(function(t, x){ return t + x; }, 0) + VG*(rows.length-1);
+      var k = Math.min(1, BH / tot), area = 0;
+      rows.forEach(function(r, ri){ r.forEach(function(i){ area += ar[i]*hs[ri]*hs[ri]*k*k; }); });
+      if (!best || area > best.area) best = {rows:rows, hs:hs, k:k, tot:tot*k, area:area};
+    }
+    var L = {rows: best.rows.map(function(r, ri){ return {it:r, rh:best.hs[ri]*best.k}; }), tot: best.tot};
+    var y = INSET + (BH - L.tot) / 2;
+    var seed = 7; function rnd(){ seed = (seed*16807) % 2147483647; return seed/2147483647; }
+    var TAPE = ['rgba(198,138,61,.55)', 'rgba(47,111,106,.45)', 'rgba(139,58,58,.40)'];
+    var idx = 0;
+    L.rows.forEach(function(r){
+      var wsum = r.it.reduce(function(t, i){ return t + ar[i]*r.rh; }, 0) + G*(r.it.length-1);
+      var x = INSET + (BW - wsum) / 2 + (rnd()*2 - 1)*6;   // stagger rows a little
+      r.it.forEach(function(i){
+        var w = ar[i]*r.rh, h = r.rh;
+        var d = document.createElement('div'); d.className = 'print';
+        d.style.setProperty('--mat', MAT + 'px');
+        d.style.left = (x - MAT) + 'px'; d.style.top = (y - MAT) + 'px';
+        d.style.width = (w + 2*MAT) + 'px'; d.style.height = (h + 2*MAT) + 'px';
+        d.style.boxSizing = 'border-box';
+        var rot = (rnd()*2 - 1) * (N > 12 ? 6 : 8), nx = (rnd()*2 - 1)*2, ny = (rnd()*2 - 1)*2;
+        d.style.transform = 'translate(' + nx + 'px,' + ny + 'px) rotate(' + rot + 'deg)';
+        d.style.zIndex = 1 + Math.floor(rnd()*20);
+        var c = document.createElement('img'); c.src = pick[i].src; c.alt = '';
+        d.appendChild(c);
+        if (idx % 3 === 0){                     // tape on every third print
+          var t = document.createElement('div'); t.className = 'tape';
+          t.style.background = TAPE[(idx/3) % TAPE.length];
+          var tw = Math.max(18, Math.min(38, w*0.45));
+          t.style.width = tw + 'px'; t.style.marginLeft = (-tw/2) + 'px';
+          t.style.height = Math.max(7, Math.min(12, h*0.16)) + 'px';
+          t.style.transform = 'rotate(' + ((rnd()*2 - 1)*12) + 'deg)';
+          d.appendChild(t);
+        }
+        box.appendChild(d); x += w + G; idx++;
+      });
+      y += r.rh + VG;
+    });
+  }
+  // 3. a tap on the cover opens the book (a swipe doesn't count as a tap)
+  // Taps: the cover opens the book; on other pages a tap on the right half turns to the
+  // next page and a tap on the left half to the previous one. The tiles page keeps its
+  // taps for the tiles. A swipe never counts as a tap, and taps do nothing while zoomed in.
+  book.addEventListener('click', function(e){
+    if (suppressClick){ suppressClick = false; return; }
+    if (busy || animating || zoomedIn()) return;
+    if (current === 0){ next(); return; }
+    if (current === TILES) return;
+    var r = book.getBoundingClientRect();
+    if (e.clientX - r.left >= r.width/2) next(); else prev();
+  });
+  function whenImagesReady(fn){
+    var all = [].slice.call(document.querySelectorAll('.photo-frame img'));
+    var left = all.filter(function(im){ return !im.complete; }).length;
+    if (!left) return fn();
+    all.forEach(function(im){ if (!im.complete){ var d = function(){ if (--left === 0) fn(); }; im.addEventListener('load', d); im.addEventListener('error', d); } });
+  }
+  // ---- Fill the space under the description with fun facts: show them in order and
+  // skip any that would not fit whole. The description itself is never squeezed.
+  function fitFacts(){
+    leaves.forEach(function(leaf){
+      var pi = leaf.querySelector('.photo-page'); if (!pi) return;
+      var all = [].slice.call(pi.querySelectorAll('.fact'));
+      if (all.length && !pi.querySelector('.facts')){   // gather the facts into one box
+        var box = document.createElement('div'); box.className = 'facts';
+        all[0].parentNode.insertBefore(box, all[0]);
+        all.forEach(function(f){ box.appendChild(f); });
+      }
+      var note = pi.querySelector('.note');
+      var extra = [].slice.call(pi.querySelectorAll('.fact.extra'));
+      function tooFull(){ return pi.scrollHeight > pi.clientHeight + 1 || (note && note.scrollHeight > note.clientHeight + 1); }
+      extra.forEach(function(f){ f.classList.add('off'); });
+      extra.forEach(function(f){              // add facts in order; skip one that won't fit, try the next
+        f.classList.remove('off');
+        if (tooFull()) f.classList.add('off');
+      });
+    });
+  }
+  window.refitFacts = fitFacts;               // the PDF export re-fits at its own page size (P1)
+  whenImagesReady(function(){ fitFacts(); buildCollage(); layoutTiles(); });
   leaves.forEach(function(leaf){
     var n = leaf.querySelector('.note');
     if (n && n.scrollHeight > n.clientHeight + 1) n.classList.add('scrolls');
@@ -454,7 +655,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   function tileBox(i){
     var tile = tileFor[i]; if (!tile) return null;
     var g = iconsGrid;
-    var top = tile.offsetTop - g.offsetTop, bot = top + tile.offsetHeight;
+    var top = tile.offsetTop, bot = top + tile.offsetHeight;
     if (top < g.scrollTop) g.scrollTop = top;
     else if (bot > g.scrollTop + g.clientHeight) g.scrollTop = bot - g.clientHeight;
     var k = bookScale(), b = book.getBoundingClientRect(), r = tile.getBoundingClientRect();
@@ -544,6 +745,10 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
   // Two fingers are left to the browser for pinch-zoom; when zoomed in, one finger pans.
   var g = null, suppressClick = false;
   function zoomedIn(){ return !!(window.visualViewport && window.visualViewport.scale > 1.05); }
+  function noteScrolls(n, dy){             // can a long note still scroll that way?
+    if (!n || n.scrollHeight <= n.clientHeight + 1) return false;
+    return dy > 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1;
+  }
   function gStart(x, y, target){
     if (busy || animating) return;
     var note = target.closest && target.closest('.note');
@@ -559,7 +764,7 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
       if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return false;
       if (Math.abs(dx) > Math.abs(dy)){
         g.mode = 'h';
-      } else if (dy > 0 && current !== TILES && !(g.note && g.noteTop > 0)){
+      } else if (current !== TILES && !noteScrolls(g.note, dy)){
         g.mode = 'drag';
         lift(leaves[current]);
         showTilesUnder(0);
@@ -571,9 +776,9 @@ body{ display:flex; align-items:center; justify-content:center; font-family: Geo
     g.vy = (y - g.lastY)/dt; g.vx = (x - g.lastX)/dt;
     g.lastY = y; g.lastX = x; g.lastT = now; g.dx = dx;
     if (g.mode === 'drag'){
-      var p = Math.max(0, Math.min(1, dy / 350));
+      var p = Math.max(0, Math.min(1, Math.abs(dy) / 350));
       var sc = 1 - 0.45*p;
-      g.tf = 'translate(' + (dx*0.8 + (1-sc)*W/2) + 'px,' + (Math.max(0,dy) + (1-sc)*H/2) + 'px) scale(' + sc + ')';
+      g.tf = 'translate(' + (dx*0.8 + (1-sc)*W/2) + 'px,' + (dy + (1-sc)*H/2) + 'px) scale(' + sc + ')';
       g.p = p;
       leaves[current].style.transform = g.tf;
       tilesLeaf.style.opacity = p;

@@ -4,7 +4,7 @@ instructions_spec.md, which covers Instructor Guide / Student Handbook. Never
 cross-edit.)
 Rule IDs (F/D/C/T/L/G/M/N/E/S/P) are stable references — cite by ID.
 File must carry a last-updated stamp.
-Last updated: 2026-12-10 18:30 UTC
+Last updated: 2026-12-27 06:00 UTC
 
 ## Format
 
@@ -30,9 +30,12 @@ D2. Serif (Palatino/Book Antiqua/Georgia) for title + place names;
  sans-serif for body text.
 D3. Cover: bordered frame; kicker "A Trip Book"; serif title; wavy divider
  with dot each end; dates only if given (M1), never a placeholder;
- "Tap Next to begin"; postmark stamp top-right (dashed border, inner
- frame, circle motif, landscape silhouette, short label). Kicker+title+
- divider+dates+hint centered as one block; omitted dates leave no gap.
+ photo collage (D9); hint "Tap to open the book"; postmark stamp
+ top-right (dashed border, inner frame, circle motif, landscape
+ silhouette, short label). Top to bottom, all centered: kicker, title,
+ divider, dates, collage, hint. The block starts ~58px below the top of
+ the page area so the kicker and title clear the stamp; omitted dates
+ leave no gap. Tapping anywhere on the cover opens the book (G10).
  Postmark is inline SVG only — never an `<img>` or other external/
  generated image reference (F1's self-containment covers the whole
  file, but this is the one element most likely to slip through as an
@@ -46,8 +49,11 @@ D3. Cover: bordered frame; kicker "A Trip Book"; serif title; wavy divider
  explicitly rather than assumed.
 D4. Closing: same frame; "The End"; map (M5–M9) above route line of places
  joined by "·" when M8 includes one; closing line.
-D5. Fact callout: bg = amber at 14% opacity (`rgba(198,138,61,.14)`), left
- amber border, sentence only, no label.
+D5. Fun-facts callout: one box per photo page holding all of that page's
+ facts (C5). bg = amber at 14% opacity (`rgba(198,138,61,.14)`), 3px
+ amber left border, padding 9px 12px 9px 11px, no label. Each fact is
+ one line item with a small amber dot (5px circle) before it, 6px
+ between facts, 12.5px sans text.
 D6. Nav buttons: fixed-size, teal, 3D-press style; counter centered between.
  Nav bar holds only Prev, counter, Next — no extra buttons (G6).
 D7. Photos never cropped. Frame = photo's real `aspect-ratio:w/h`, capped
@@ -56,14 +62,44 @@ D7. Photos never cropped. Frame = photo's real `aspect-ratio:w/h`, capped
 D8. Photo is dominant element, sized by its own ratio up to 50% page height.
  Page content stacks top-down; leftover space at bottom only, never
  centered/spread.
+D9. Cover collage — a scrapbook of every photo page's photo, in C1 order,
+ however small they get (the map is not included):
+ - Fills all the space between the dates (or divider) and the hint, the
+   full page-area width; that area is the same size in every book. Lay
+   out inside it with a 10px inset.
+ - Balanced justified rows: try 1–8 rows, split the photos in order into
+   rows of similar total width, justify each row to the width, scale all
+   rows down to fit the height, keep the row count that makes the photos
+   largest. Center the result. No photo cropped (D7); no single photo left
+   alone on a last row unless the book has only one.
+ - Each photo is a print: white mat (5px; 2px when >12 photos), soft
+   shadow, tilted ±8° (±6° when >12), nudged ±2px, rows staggered ±6px,
+   prints overlap their neighbours slightly at the corners (−6px gap; −3px
+   when >12) in a random stacking order. Use a seeded random, so the same
+   book always looks the same.
+ - Washi tape on every third print: a short strip across the top edge,
+   tilted ±12°, translucent amber/teal/red in turn.
+ - Reuse the photos already in the book (copy each page's image `src` at
+   load time) — never a second copy (S2). Build it after the images load.
+ - Nothing may touch the stamp or the hint, or spill past the page area.
 
 ## Book Structure
 
 C1. Order: cover → tiles page (G1) → one page per photo (send order) →
  closing. The page counter counts every page, the tiles page included.
 C2. Closing includes map only if M5–M9 met.
-C3. Each photo page: photo, place, date, note, fact.
+C3. Each photo page: photo, place, date, note, fun facts (C5).
 C4. No "Stop 1/2/3" labels on pages (M8's numbered map markers are separate).
+C5. Fun facts fill the page. Write 4–5 short facts per photo (one sentence
+ each, true, about the place or thing in the photo — N3/M4). The note
+ stays one short line or two; it is never lengthened to fill space.
+ At load, after the photos load, show the facts in order: the first
+ always shows; add each next fact if it fits whole, otherwise skip it and
+ try the one after. Never cut a fact off, never squeeze or scroll the
+ note to make room. Leftover space (less than one fact) stays at the
+ bottom (D8).
+C6. Photo page type sizes: place (page title) 16px serif — two sizes above
+ the 14px note; date 12px; facts 12.5px.
 
 ## Page-Turn Mechanics
 
@@ -85,15 +121,20 @@ T7. Only current front leaf + (mid-transition) its neighbor are
 G1. Tiles page is page 2, right after the cover. It turns like any other
  page (T-series). Same card and frame size as other pages. Heading
  "All Pages" (serif, teal), then one line: "Tap a picture to open its
- page." and "Swipe down on a page to come back here." (sans, ink .72).
+ page." and "Swipe up or down on a page to come back here." (sans, ink
+ .72).
 G2. Tiles: one per photo page in C1 order, plus one for the closing map
  if the map exists (M5). No tile for the cover or the tiles page. A tile
  shows only the original photo (or the map) — no text, badge or number.
- Never cropped (D7): grid of 2 columns, gap 12px,
- `grid-auto-rows:max-content`, image `width:100%; height:auto`; a
- shorter tile in a row letterboxes in rule color `#C9BFA8`. The grid
- scrolls up and down when tiles don't fit. Tile `aria-label` = place
- name, "Map" for the map, alt text otherwise.
+ Never cropped (D7). Tiles are sized to fit: justified rows (gap 8px),
+ each tile exactly its picture's aspect ratio, rows filled to the full
+ width (the last row keeps the base height, left-aligned). Pick the
+ largest row height, up to 200 book px, at which all tiles fit the page
+ with no scrolling. With many photos the tiles shrink, but never below
+ 80 book px tall; past that the page scrolls up and down. Few photos →
+ big tiles; many photos → small tiles, just big enough to see and tap.
+ Lay out after the images load. Tile `aria-label` = place name, "Map"
+ for the map, alt text otherwise.
 G3. Tiles reuse the photos already in the book: copy each page's image
  `src` into its tile at load time with script. Never embed a second
  copy (keeps S2 size the same). The map tile clones the closing map SVG.
@@ -105,16 +146,20 @@ G4. Tap a tile → that page grows out of the tile into the full page
 G5. Gestures, one finger, at normal zoom:
  - Swipe left → next page; swipe right → previous page (40 book px or a
    quick flick). Works on every page, the tiles page included.
- - Swipe down on any page except the tiles page → the page follows the
-   finger and shrinks while the tiles page fades in behind it. Release
+ - Swipe up or down on any page except the tiles page → the page follows
+   the finger in that direction and shrinks while the tiles page fades in
+   behind it. Release
    past 18% of the drag range (or a quick flick) → the page flies into
    its tile and the book lands on the tiles page. Otherwise it springs
    back. Pages with no tile (cover) shrink to the center and fade.
- - A long note that is scrolled down keeps its own scrolling; the tiles
-   grid keeps its own up/down scrolling.
- - A swipe never also counts as a tap on a tile.
-G6. No Photos/Back buttons. Getting to the tiles page is by swipe down,
- or Prev/Next/swipes like any page. Keyboard arrows still turn pages.
+ - A long note keeps its own scrolling: a swipe that the note can still
+   scroll in that direction scrolls it; once it reaches its top (swiping
+   down) or end (swiping up), the next swipe goes to the tiles. The tiles
+   page keeps its own up/down scrolling.
+ - A swipe never also counts as a tap (on a tile, the cover, or a page).
+G6. No Photos/Back buttons. Getting to the tiles page is by swipe up or
+ down, or Prev/Next/taps/swipes like any page. Keyboard arrows still turn
+ pages.
 G7. Pinch-zoom must keep working. Never set `touch-action:none` on the
  book: use `touch-action:manipulation` on the book, the tiles grid and
  any scrolling note. Handle one-finger swipes with touch events (`touchmove`
@@ -124,11 +169,25 @@ G7. Pinch-zoom must keep working. Never set `touch-action:none` on the
  don't claim swipes at all, so one finger pans. Mouse uses pointer
  events (left button only).
 G8. Verify on a phone-sized screen with real touch events (e.g. CDP
- `Input.dispatchTouchEvent`): swipe left/right, swipe down to tiles, tap
- a tile, a short swipe springs back, a two-finger pinch zooms and turns
- no page, no console errors. Check that tiles are never squeezed or
- clipped.
+ `Input.dispatchTouchEvent`): tap the cover to open, tap right/left to
+ turn, tap a spot on the tiles page with no tile (nothing happens), swipe
+ left/right, swipe up and down to tiles, tap a tile, a short swipe
+ springs back, a long note scrolls before it closes, a two-finger pinch
+ zooms and turns no page, no console errors. Check that tiles and
+ collage photos are never squeezed or cropped, and that the collage
+ doesn't touch the stamp or the hint, and that no fun fact is cut off
+ and no note is squeezed (C5).
 G9. HTML only. The PDF has no tiles page (P1).
+G10. Taps (one finger, at normal zoom; never while zoomed in, so panning is
+ safe):
+ - Cover: a tap anywhere opens the book (turns to the tiles page).
+ - Photo pages and the closing page: a tap on the right half of the book
+   turns to the next page; a tap on the left half turns to the previous
+   page (from the first photo page, back to the tiles page). Works on the
+   photo, note and fact alike.
+ - Tiles page: taps only open tiles; a tap where there's no tile does
+   nothing.
+ - Pages that turn on a tap show a pointer cursor; the tiles page doesn't.
 
 ## Layout & Rendering
 
@@ -137,7 +196,8 @@ L2. Nav bar in normal flow directly below book, inside the same
  width-constrained wrapper — never fixed to viewport.
 L3. Note: `flex:0 1 auto; min-height:0; overflow-y:auto` — sizes to
  content, shrinks/scrolls if too long, never grows to fill space.
-L4. Fact: fixed top margin (12px HTML / 5mm PDF), never `margin-top:auto`.
+L4. Fun-facts box: fixed top margin (12px HTML / 5mm PDF), never
+ `margin-top:auto`.
 L5. Scale-to-fit. This mechanism (L1/L2/L5 together) has regressed more
  than any other part of this spec even with full prose explanations
  present — use this reference implementation verbatim rather than
@@ -187,6 +247,10 @@ setTimeout(fitToViewport, 400);
  calculation must bail out (not clamp to the floor) on a zero/invalid
  measurement. Paper background stays outside this unit, on `body`.
  `transform-origin` must be `center center` to match L1's centering.
+L6. The photo page fills only its inset area (`.page-inner` inset 26px):
+ never also give it `height:100%`, which pushes its bottom past the card
+ and hides the last lines. Check C5's fitting against the page area, not
+ the card.
 
 ## Data Handling — Dates
 
@@ -198,10 +262,10 @@ M2. Missing metadata is normal, not an error.
 
 M3. Every photo's place is exactly one state:
  - State 1, Confirmed — state plainly.
- - State 2, Guessed — write a fact, flag with "confirm venue" badge.
+ - State 2, Guessed — write facts, flag with "confirm venue" badge.
  - State 3, N/A — object/non-place photo; no location field, no badge,
    no guess.
-M4. State 2 → fact + badge. State 3 → no claim, no badge. Confirmed/guessed/
+M4. State 2 → facts + badge. State 3 → no claim, no badge. Confirmed/guessed/
  N-A state drives both the photo page's badge and the map marker (M8)
  from the same source — keep them in sync across edits.
 
@@ -261,8 +325,8 @@ N2. Walk through each photo, ask for the person's words, with these options:
 ```
 
  1 → N3 for that photo. 2 → N3 for every remaining photo, then build (N4).
-N3. If skipped/uncaptioned: write the note from the photo, name the place,
- add the fact.
+N3. If skipped/uncaptioned: write a one-line note from the photo, name the
+ place, add 4–5 fun facts (C5).
 N4. Build only after asking. Exception: if told to skip ahead, build
  immediately — use N3 for uncaptioned photos, guess a title if missing.
 N5. Talk to the user in simple, short, direct sentences. No wordiness, no
@@ -383,11 +447,14 @@ student/user asks for one, then follow P1–P4.)*
 
 P1. Static export: one flat page per book page, same order/content/design,
  no animation. D7 applies (photos never cropped). Leave out the tiles
- page (G9) and the cover's "Tap Next to begin" hint; no nav bar, no page
+ page (G9) and the cover's "Tap to open the book" hint (the cover collage
+ stays, D9); no nav bar, no page
  curl.
 P2. Page size: 127×190.5mm.
 P3. Render each page as a fixed-pixel image (e.g. 480×720px = 127×190.5mm
  @96dpi) via screenshot, assemble into PDF with each image full-bleed at
  that exact physical page size. Don't use a PDF tool's native
  paged-HTML rendering (DPI-mismatch/centering risk).
-P4. Fact uses the same fixed margin as HTML (L4).
+P4. Fun-facts box uses the same fixed margin as HTML (L4). PDF pages are
+ taller than the screen book, so re-run C5's fitting at PDF page size
+ before each page's screenshot (more facts may fit).
