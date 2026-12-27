@@ -2,7 +2,7 @@ GUIDE BOOK RULES
 (instructions for Claude to build/maintain Instructor_Guide.html and
 Student_Handbook.html. Separate from trip_book_spec.md, which governs the
 student's own trip book.)
-Last updated: 2026-12-10 18:30 UTC
+Last updated: 2026-12-26 23:45 UTC
 
 ## Purpose
 Keep both docs structurally identical (sidebar, ids, spacing, type scale) but
@@ -298,15 +298,17 @@ facilitators students can reply with just the number. Don't reintroduce a pre-fi
 
 ## Getting around the book (Step 2, both docs)
 First thing in Step 2's body, before the batching line. Mirrors
-trip_book_spec.md G1–G7 (tiles page, swipes, pinch-zoom). One intro line —
+trip_book_spec.md G1–G10 (cover tap, tiles page, taps, swipes, pinch-zoom). One intro line —
 Student Handbook "To look through your book:", Instructor Guide "Show students
 how to look through their book:" — then a plain unboxed `<ul>` (no
-`.tip`/`.example`) of exactly four bold-labelled items, word-for-word identical
+`.tip`/`.example`) of exactly five bold-labelled items, word-for-word identical
 in both docs, in this order:
-- **Turn pages** — swipe left or right, or tap Next and Prev.
+- **Open your book** — tap the cover.
+- **Turn pages** — tap the right side of a page to go forward, or the left side
+to go back. You can also swipe left or right, or tap Next and Prev.
 - **See all your photos** — page 2 shows every photo as a small picture. Tap
 one to open its page.
-- **Go back to all photos** — swipe down on any page.
+- **Go back to all photos** — swipe up or down on any page.
 - **Zoom in or out** — spread two fingers apart to zoom in, pinch them together
 to zoom out.
 Plain words only: "small picture"/"page 2", never "tiles", "icons mode" or
@@ -406,7 +408,7 @@ Handbook: before Extra; Instructor Guide: §8, last), one plain `<p>`, link to t
 live feedback page; Instructor Guide prep list carries the link bullet.
 
 18. Step 2 opens with the "look through your book" list in both docs: one
-intro line, exactly four items in order, identical wording, unboxed, before the
+intro line, exactly five items in order, identical wording, unboxed, before the
 batching line. Step 3's PDF item says there's no page of small photos.
 
 Edits are given in plain language — apply to both docs unless a Known Open Gap
